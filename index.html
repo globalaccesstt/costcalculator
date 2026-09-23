@@ -19760,8 +19760,16 @@
   "1000-18": 3562.86,
   "1000-19": 3596.88
 }
-      const key = `${usd}-${weight}`;
-      const result2 = table[key] !== undefined ? table[key] : (usd + weight) * 2;
+      // Step 2: Table lookup with support for USD cents.
+      // The table is based on whole-USD amounts, with each additional
+      // $0.01 USD increasing the table value by TTD 0.0293.
+      const wholeUsd = Math.floor(usd);
+      const cents = usd - wholeUsd;
+      const key = `${wholeUsd}-${weight}`;
+      const baseTableValue = table[key];
+      const result2 = baseTableValue !== undefined
+        ? baseTableValue + (cents * 2.93)
+        : (usd + weight) * 2;
 
       // Step 3: 5%
       const result3 = 0.05 * (result1 + result2);
