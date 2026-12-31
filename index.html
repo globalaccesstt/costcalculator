@@ -715,7 +715,7 @@
       <button onclick="calculateUSD()">Calculate Total</button>
 
       <div id="jsResults" class="results-card" hidden>
-        <div class="result-row"><span>USD × 9 (TTD)</span><span id="ttdResult"></span></div>
+        <div class="result-row"><span>USD × 8.5 (TTD)</span><span id="ttdResult"></span></div>
         <div class="result-row"><span>Freight & Insurance</span><span id="tableResult"></span></div>
         <div class="result-row"><span>Service Fee (5%)</span><span id="percentResult"></span></div>
         <div class="result-row total"><span>Total</span><span id="totalResult"></span></div>
@@ -754,8 +754,8 @@
         return;
       }
 
-      // Step 1: USD × 9
-      const result1 = usd * 9;
+      // Step 1: USD × 8.5
+      const result1 = usd * 8.5;
 
       // Step 2: Table lookup with "usd-weight" key
       const table = {
@@ -19797,14 +19797,14 @@
       // Step 1: TTD to USD
       const usdAmount = ttd / 6.8;
 
-      // Step 2: USD × 10
-      const multResult = usdAmount * 9;
+      // Step 2: USD × 8.5
+      const multResult = usdAmount * 8.5;
 
-      // Step 3: 5% service fee on both
-      const serviceFee = 0.05 * (usdAmount + multResult);
+      // Step 3: 5% service fee on the converted TTD amount only
+      const serviceFee = 0.05 * multResult;
 
-      // Step 4: Total cost
-      const total = usdAmount + multResult + serviceFee;
+      // Step 4: Total cost in TTD (do not add the USD amount to TTD values)
+      const total = multResult + serviceFee;
 
       // Display results
       document.getElementById("usdResult").textContent = `USD ${usdAmount.toFixed(2)}`;
